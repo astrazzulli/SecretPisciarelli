@@ -28,7 +28,7 @@ Built as a single self-contained HTML5/JavaScript file with zero external runtim
 
 ## How to Play
 
-1. Download or clone the repository containing `The Secret of Pisciarelli Mud Pool V3.html`.
+1. Download or clone the repository containing `index.html`.
 2. Open the HTML file in any modern web browser.
 3. Select **English** or **Italiano** to start.
 
