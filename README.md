@@ -19,12 +19,12 @@ Built as a single self-contained HTML5/JavaScript file with zero external runtim
 
 ## Controls
 
-* **Walk / Default Action:** Left-click on the scene or an object[span_11](start_span)[span_11](end_span)
-* **Examine:** Right-click on a hotspot or an inventory item[span_12](start_span)[span_12](end_span)
-* **Select Verb:** Click a verb button or press `L`, `P`, `U`, or `T`[span_13](start_span)[span_13](end_span)
-* **Combine Items:** Select an item in the inventory and click another item or scene hotspot[span_14](start_span)[span_14](end_span)
-* **Clear Selection / Verb:** Press `Esc` or click empty ground[span_15](start_span)[span_15](end_span)
-* **Hint & Audio:** Click **Ask Strazzulli** for hints and **Music: on/off** to toggle audio[span_16](start_span)[span_16](end_span)
+* **Walk / Default Action:** Left-click on the scene or an object[span_11](start_span)[span_11](end_span).
+* **Examine:** Right-click on a hotspot or an inventory item[span_12](start_span)[span_12](end_span).
+* **Select Verb:** Click a verb button or press `L`, `P`, `U`, or `T`[span_13](start_span)[span_13](end_span).
+* **Combine Items:** Select an item in the inventory and click another item or scene hotspot[span_14](start_span)[span_14](end_span).
+* **Clear Selection / Verb:** Press `Esc` or click empty ground[span_15](start_span)[span_15](end_span).
+* **Hint & Audio:** Click **Ask Strazzulli** for hints and **Music: on/off** to toggle audio[span_16](start_span)[span_16](end_span).
 
 ## How to Play
 
@@ -36,6 +36,6 @@ You can also publish it on **GitHub Pages** by renaming the HTML file to `index.
 
 ## Credits
 
-* **Written and conceived by:** Andrea Strazzulli (Department of Biology – University of Naples "Federico II")[span_20](start_span)[span_20](end_span)
-* **Made with the support of:** Claude.ai[span_21](start_span)[span_21](end_span)
+* **Written and conceived by:** Andrea Strazzulli (Department of Biology – University of Naples "Federico II")[span_20](start_span)[span_20](end_span).
+* **Made with the support of:** Claude.ai[span_21](start_span)[span_21](end_span).
 * **Inspired by:** The *Discovery and Application of Extremophilic Enzymes* course and classic graphic adventure creators[span_22](start_span)[span_22](end_span).
