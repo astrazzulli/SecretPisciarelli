@@ -1,0 +1,390 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>The Secret of Pisciarelli Mud Pool</title>
+<meta name="claude:search" content="A retro point-and-click adventure game in which a thesis student samples a boiling acidic pool, screens a metagenomic fosmid library, annotates a GH179 glycoside hydrolase and assays it at 92 °C. Click objects, combine inventory items and answer lab-protocol riddles in English or Italian. Pixel-art rooms with chiptune music, in the spirit of classic LucasArts adventures.">
+<style>
+:root{color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html,body{margin:0;background:#0c0a12;color:#efe6c8;font:15px/1.3 "Courier New",monospace}
+#w{max-width:920px;margin:0 auto;padding:6px}
+#sc{position:relative}
+canvas{display:block;width:100%;image-rendering:pixelated;border:3px solid #3a2f55;background:#000;box-sizing:border-box}
+#bub{position:absolute;left:8px;right:8px;top:8px;box-sizing:border-box;padding:9px 12px;font-size:17px;line-height:1.4;color:#fff;background:rgba(10,8,18,.92);border:2px solid #efe6c8;box-shadow:3px 3px 0 rgba(0,0,0,.6);pointer-events:none}
+#bub:empty{display:none}
+#bub b{display:block;font-size:14px;margin-bottom:2px}
+.cv{position:absolute;inset:0;background:rgba(8,6,14,.9);display:none;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:16px;text-align:center}
+#st{display:flex}
+h1{margin:0;font-size:26px;color:#f2b134;letter-spacing:1px}
+input{font:inherit;padding:8px;background:#000;color:#9be564;border:2px solid #f2b134;width:80%;max-width:360px}
+button{font:inherit;background:#2a2140;color:#efe6c8;border:2px solid #5a4a86;padding:9px 6px;cursor:pointer;touch-action:manipulation}
+button:hover,button.on{background:#f2b134;color:#1a1020;border-color:#f2b134}
+button:focus-visible,input:focus-visible{outline:3px solid #5bc0be}
+#sl{height:22px;margin:6px 0 2px;color:#5bc0be;font-size:15px}
+#vb{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+#inv{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0;min-height:38px}
+#inv button{padding:5px 8px;font-size:13px;background:#162a2a;border-color:#2f6b66}
+#bar{display:flex;gap:6px}#bar button{flex:1}
+html,body{background:radial-gradient(#1a1230,#07050c) fixed}
+#w{max-width:940px}
+canvas{border:3px solid #5a4a86;border-radius:4px;box-shadow:0 0 0 2px #120e1c,0 8px 30px rgba(91,192,190,.18);cursor:crosshair}
+#bub{border-radius:4px;background:linear-gradient(#1b1430f2,#0d0a18f2);border-color:#8a74c8;font-size:16px}
+#st{background:radial-gradient(circle at 50% 30%,rgba(242,177,52,.28),rgba(8,6,14,.95) 70%)}
+h1{text-shadow:0 3px 0 #7a3a10,0 0 18px rgba(242,177,52,.5);font-size:30px}
+#sl{font-size:16px;text-shadow:0 0 6px rgba(91,192,190,.5)}
+#vb{grid-template-columns:repeat(4,1fr)}
+#vb button{border-radius:4px;padding:9px 4px}
+#inv{display:grid;grid-template-columns:repeat(12,1fr);gap:4px;padding:6px;background:#0f0b19;border:2px solid #3a2f55;border-radius:4px}
+#inv .sl{aspect-ratio:1;padding:2px;min-height:0;border-radius:3px;background:#1a1430;border:2px solid #2d2548}
+#inv .sl:disabled{opacity:.4;cursor:default}
+#inv .sl canvas{width:100%;height:100%;border:0;box-shadow:none;background:none;border-radius:0;cursor:pointer}
+#inv .sl.on{border-color:#f2b134;background:#3b2c14;box-shadow:0 0 10px #f2b134}
+.hl{font-size:13px;color:#b9b0d6;line-height:1.5}
+.lrow{display:flex;gap:14px;margin-top:4px}
+.lrow button{padding:10px 20px;font-size:16px;font-weight:bold;border-radius:4px}
+#cr{overflow:hidden;padding:0;justify-content:flex-start;align-items:stretch;background:rgba(6,4,12,.97);cursor:pointer}
+#crt{position:absolute;left:0;right:0;top:0;padding:0 14px;text-align:center;will-change:transform}
+#crt h2{margin:26px 0 8px;font-size:24px;color:#f2b134;text-shadow:0 2px 0 #7a3a10}
+#crt h3{margin:26px 0 8px;font-size:15px;color:#5bc0be;letter-spacing:2px;text-transform:uppercase}
+#crt p{margin:5px 0;font-size:15px;line-height:1.4;color:#efe6c8}
+#crt .sm{font-size:13px;color:#b9b0d6}
+#crt button{margin:26px 0 20px;padding:10px 22px;font-size:16px;font-weight:bold;border-radius:4px}
+@media(max-width:600px){#inv{grid-template-columns:repeat(6,1fr)}}
+</style></head><body><div id="w">
+<div id="sc"><canvas id="c" width="480" height="270"></canvas><div id="bub"></div>
+<div class="cv" id="ov"><div id="oq"></div><input id="oi" autocomplete="off" spellcheck="false"><div><button id="ob">Submit</button> <button id="oc">Cancel</button></div></div>
+<div class="cv" id="en"><h1 id="enh">THE END</h1><div id="ent">Marty hands in his thesis at 4:59 PM. From the course: GH179 founds a new CAZy family, and extremophilic enzymes already work in bioethanol from lignocellulosic biomass, detergents and the food industry.</div><div class="lrow"><button id="enc">Credits</button><button id="enb" onclick="location.reload()">Play again</button></div></div>
+<div class="cv" id="cr" style="display:none"><div id="crt"></div></div>
+<div class="cv" id="st"><h1>The Secret of<br>Pisciarelli Mud Pool</h1><div>An extremophilic point-and-click adventure with a 256-bit chiptune OST</div><div class="hl">Click = do the obvious thing • Right-click = examine • Combine items in inventory<br>Clic = azione ovvia • Tasto destro = esamina • Combina oggetti nell'inventario</div><div class="lrow"><button id="len">🇬🇧 English</button><button id="lit">🇮🇹 Italiano</button></div></div></div>
+<div id="sl"></div><div id="vb"></div><div id="inv"></div>
+<div id="bar"><button id="hint">Ask Strazzulli</button><button id="mu">Music: on</button></div></div>
+<script>
+const $=i=>document.getElementById(i),c=$('c'),x=c.getContext('2d'),W=480,H=270;
+const R=(a,b,w,h,f)=>{x.fillStyle=f;x.fillRect(a|0,b|0,w|0,h|0)};
+const E=(cx,cy,rx,ry,f)=>{x.fillStyle=f;for(let j=-ry;j<=ry;j++){let w=rx*Math.sqrt(1-j*j/(ry*ry));x.fillRect((cx-w)|0,(cy+j)|0,(2*w)|0,1)}};
+const hx=s=>[1,3,5].map(i=>parseInt(s.slice(i,i+2),16));
+const mix=(a,b,t)=>{a=hx(a);b=hx(b);return'rgb('+a.map((v,i)=>v+(b[i]-v)*t|0)+')'};
+const G=(y0,y1,a,b)=>{for(let y=y0;y<y1;y+=3)R(0,y,W,3,mix(a,b,(y-y0)/(y1-y0)))};
+const T=(s,a,b,col,sz)=>{x.fillStyle=col;x.font=(sz||7)+'px monospace';x.fillText(s,a,b)};
+const pick=a=>a[Math.random()*a.length|0];
+let lang='en';
+const L=(e,i)=>lang=='it'?i:e;
+const isThu=new Date().getDay()===4;
+/* characters */
+const PM={sk:'#e8b48a',ha:'#4a2b17',sh:isThu?'#1a1a24':'#f4f4f0',pa:'#3b5a9a',bt:'#222',x:(a,y)=>{
+  R(a-4,y-52,3,3,'#4a2b17');R(a+1,y-51,3,2,'#4a2b17');
+  if(isThu){
+    R(a-5,y-32,10,4,'#f2c21b');R(a-4,y-28,8,2,'#f2c21b');R(a-3,y-26,6,1,'#f2c21b');R(a-2,y-25,4,1,'#f2c21b');R(a-1,y-24,2,1,'#f2c21b');R(a-4,y-31,8,3,'#d3202a');R(a-3,y-28,6,2,'#d3202a');R(a-2,y-26,4,1,'#d3202a');R(a-1,y-25,2,1,'#d3202a');R(a-2,y-31,5,1,'#f2c21b');R(a-3,y-30,2,1,'#f2c21b');R(a-2,y-29,4,1,'#f2c21b');R(a+1,y-28,2,1,'#f2c21b');R(a-3,y-27,5,1,'#f2c21b');
+    
+    
+    
+  }else{
+    R(a-1,y-34,2,19,'#cfcfc8');
+    R(a-13,y-32,3,14,'#c0392b');
+  }
+}};
+const PS={sk:'#d9a07a',bd:'#5a3a22',gl:1,sh:'#3f7a3a',pl:'#8a5a2b',pa:'#2f4f86',bt:'#6b3f1f'};
+const PSal={sk:'#cfa98c',ha:'#111',sh:'#23232e',pa:'#1a1a2a',bt:'#111',x:(a,y)=>{R(a-8,y-50,16,4,'#1b1b2b');R(a-2,y-30,4,3,'#9be564')}};
+const PG={sk:'#e0b090',ha:'#7a2a2a',sh:'#fff',pa:'#555',bt:'#888',x:(a,y)=>{E(a,y-53,5,4,'#7a2a2a');R(a-4,y-41,3,1,'#8a6a8a');R(a+1,y-41,3,1,'#8a6a8a')}};
+const PB={sk:'#d0a07a',ha:'#222',sh:'#e8e8e8',pa:'#3a3a44',bt:'#222',x:(a,y)=>{R(a-5,y-38,10,2,'#222');R(a-6,y-46,12,2,'#7cf')}};
+function P(a,b,o,t,mv){let s=mv?Math.sin(t/110)*2|0:0,y=b-(mv&&Math.abs(s)>1?1:0);
+E(a,b+1,12,3,'rgba(0,0,0,.32)');
+R(a-6,y-16,5,13,o.pa);R(a+1,y-16,5,13,o.pa);R(a-7,y-4+s,7,4,o.bt);R(a,y-4-s,7,4,o.bt);
+R(a-8,y-34,16,19,o.sh);R(a+3,y-34,5,19,'rgba(0,0,0,.15)');R(a-1,y-16,2,12,'rgba(0,0,0,.18)');
+if(o.pl){for(let i=0;i<16;i+=4)R(a-8+i,y-34,1,19,o.pl);for(let j=0;j<19;j+=4)R(a-8,y-34+j,16,1,o.pl);R(a-11,y-33,3,2,o.pl);R(a+8,y-33,3,2,o.pl)}
+R(a-11,y-33,3,15,o.sh);R(a+8,y-33,3,15,o.sh);if(o.pl){R(a-11,y-29,3,1,o.pl);R(a+8,y-29,3,1,o.pl);R(a-11,y-25,3,1,o.pl);R(a+8,y-25,3,1,o.pl)}
+R(a-11,y-19,3,3,o.sk);R(a+8,y-19,3,3,o.sk);
+R(a-6,y-47,12,13,o.sk);R(a-4,y-47,5,1,'rgba(255,255,255,.4)');R(a+3,y-46,3,12,'rgba(0,0,0,.13)');
+if(o.ha){R(a-7,y-49,14,4,o.ha);R(a-7,y-46,2,6,o.ha);R(a+5,y-46,2,6,o.ha)}
+if(o.bd){R(a-6,y-40,12,7,o.bd);R(a-7,y-43,1,8,o.bd);R(a+6,y-43,1,8,o.bd);R(a-3,y-38,6,1,'#2a1810')}
+R(a-4,y-43,2,2,'#111');R(a+2,y-43,2,2,'#111');
+if(o.gl){x.strokeStyle='#111';x.lineWidth=1;x.strokeRect(a-5.5,y-44.5,5,4);x.strokeRect(a+.5,y-44.5,5,4);R(a-1,y-43,2,1,'#111');R(a-5,y-44,1,1,'#fff')}
+o.x&&o.x(a,y)}
+function Nusa(a,b,t){let w=Math.sin(t/200)*2;E(a,b-22+w,18,20,'#d94f8c');E(a,b-22+w,12,14,'#f08ab4');R(a-8,b-30+w,5,5,'#fff');R(a+3,b-30+w,5,5,'#fff');R(a-6,b-28+w,2,3,'#111');R(a+5,b-28+w,2,3,'#111');R(a-5,b-16+w,10,2,'#7a1f4a');R(a-24,b-34,6,3,'#5bc0be');R(a+18,b-12,8,3,'#9be564');R(a-22,b-8,8,3,'#f2b134')}
+function Camel(a,b){E(a,b-24,26,12,'#b08a55');E(a-6,b-38,7,7,'#b08a55');R(a+18,b-52,7,30,'#b08a55');R(a+18,b-56,16,8,'#b08a55');R(a+31,b-54,2,2,'#111');[-20,-12,10,18].forEach(d=>R(a+d,b-14,4,14,'#8a6a3e'));R(a-26,b-30,4,10,'#8a6a3e')}
+/* backgrounds */
+const BG=[t=>{G(0,150,'#17323f','#2b6470');R(0,150,W,40,'#1b3a47');R(0,148,W,3,'#e3c677');R(0,190,W,80,'#a39b82');
+for(let j=190,k=0;j<H;j+=14,k++)for(let i=-14;i<W;i+=28)R(i+(k%2?14:0),j,14,14,'#8f876f');
+R(50,0,70,5,'#f7efc0');R(300,0,70,5,(t/700|0)%9?'#f7efc0':'#5a573f');x.globalAlpha=.07;R(50,5,70,140,'#fff6c0');x.globalAlpha=1;
+['FIELD','MOLBIO','BIOINF','BIOCHEM'].forEach((s,i)=>{let d=10+i*60;R(d-3,88,46,104,'#4a321d');R(d,92,40,98,'#8b5e34');R(d+4,96,32,40,'#9a6c3d');R(d+4,142,32,44,'#9a6c3d');R(d+32,145,3,6,'#e7c15a');R(d,78,40,10,'#efe8c4');T(s,d+3,86,'#222')});
+R(228,70,34,46,'#e8e0b8');R(231,73,28,10,'#b04a2a');R(234,88,22,3,'#555');R(234,95,16,3,'#555');R(234,102,20,3,'#555');
+R(395,98,58,92,'#a81f2c');R(397,100,54,88,'#c42b38');R(402,108,34,52,'#16202e');for(let j=0;j<3;j++)for(let i=0;i<4;i++)R(405+i*8,112+j*16,6,10,['#f2b134','#5bc0be','#e86a92','#9be564'][(i+j)%4]);
+R(440,110,9,34,'#2b2b33');for(let j=0;j<4;j++)R(442,113+j*8,5,5,(t/400|0)%2?'#8ff':'#366');R(402,168,34,12,'#0a0a10');R(440,160,9,20,'#e8e0c0');T('ESPRESSO',401,104,'#fff',6);
+R(290,172,76,5,'#7a5530');R(296,177,4,14,'#5a3d20');R(356,177,4,14,'#5a3d20');R(304,152,34,20,'#26262e');R(307,155,28,14,'#07230f');T(f.env?'(school)$':'(base)$',309,164,'#4f4',6);if((t/500|0)%2)R(f.env?341-7:325,160,3,5,'#4f4')},
+t=>{G(0,175,'#2a1b4d','#e8884a');for(let i=0;i<40;i++)R((i*97)%W,(i*53)%70,1,1,'#fff');
+for(let i=0;i<W;i+=2){let h=60+30*Math.sin(i/37)+14*Math.sin(i/13);R(i,175-h,2,h,'#3a2a45')}
+G(170,H,'#6b5e52','#3c322f');
+E(300,225,72,24,'#c8b34a');E(300,226,62,19,'#3fb7a6');E(300,226,40,11,'#8de8d6');
+for(let k=0;k<7;k++)R(262+k*13,226+Math.sin(t/300+k)*6,3,3,'#fff');
+R(30,200,60,4,'#7a5530');R(36,204,4,16,'#5a3d20');R(80,204,4,16,'#5a3d20');E(60,196,14,3,'#e8e0c0');E(60,196,10,2,'#d9c88a');
+if(!f.probe){E(168,212,14,6,'#8a8a8a');R(166,198,3,12,'#c33');R(164,196,7,3,'#ddd')}
+if(!f.jar&&!f.meta){R(190,199,11,13,'#cfe6ea');R(189,196,13,3,'#bbb');R(192,201,2,8,'rgba(255,255,255,.7)')}
+Camel(375,208);
+x.globalAlpha=.22;for(let k=0;k<14;k++)E(270+k*7+Math.sin(t/500+k)*6,215-((t/20+k*30)%120),9,6,'#fff');x.globalAlpha=1;
+T(L('← Corridor','← Corridoio'),4,160,'#fff',8)},
+t=>{G(0,190,'#c9d8c4','#a9bfae');R(0,120,W,2,'#8aa08f');R(0,190,W,80,'#7d8b84');for(let j=190;j<H;j+=16)R(0,j,W,1,'#6a766f');
+R(200,20,90,60,'#7ab8e8');R(244,20,2,60,'#e8f2f8');R(200,48,90,2,'#e8f2f8');R(196,16,98,5,'#8a6a45');
+R(20,90,56,100,'#dfe6ea');R(22,92,52,46,'#cdd8de');R(22,142,52,46,'#cdd8de');R(66,110,3,14,'#777');
+R(105,146,215,6,'#bfa273');R(110,152,205,38,'#8a6a45');
+E(130,140,7,6,'#e0c040');R(126,128,8,6,'#ddd');E(160,141,6,5,'#e86a92');R(157,130,6,6,'#ddd');R(180,128,16,18,'#5a6a74');R(184,132,8,6,'#8ff');for(let k=0;k<5;k++)R(220+k*8,134,5,12,'#cde');R(270,132,30,14,'#333');R(274,135,10,6,'#4f4');
+R(120,122,70,4,'#6d4a28');if(!f.kit){R(128,106,26,16,'#d2552f');R(131,109,20,4,'#f2d8c0');T('mDNA',133,119,'#fff',5)}
+R(350,100,80,90,'#44566a');R(358,108,64,44,'#10202e');for(let k=0;k<6;k++){E(368+(k%3)*18,122+((k/3)|0)*20,7,7,'#e8e0c0');E(368+(k%3)*18,122+((k/3)|0)*20,3,3,f.reads?'#e8c020':'#e8e0c0')}R(360,160,60,6,'#222');T('37°C',362,165,'#f55',6);
+T(L('← Corridor','← Corridoio'),4,160,'#245',8)},
+t=>{G(0,190,'#0a1030','#161c4a');R(0,190,W,80,'#10131c');for(let j=190;j<H;j+=14)R(0,j,W,1,'#1d2233');
+for(let r=0;r<3;r++){let a=50+r*50;R(a,60,40,130,'#1c1f2a');R(a+2,62,36,126,'#262a38');for(let k=0;k<12;k++){R(a+5,66+k*10,3,3,((t/300|0)+k*r)%3?'#3f3':'#161');R(a+12,66+k*10,22,2,'#14161f')}}
+R(220,60,200,110,'#0a0d12');R(224,64,192,90,'#06140a');for(let i=0;i<9;i++)T(((t/150|0)*(i+3)%65536).toString(16).padStart(4,'0')+' '+'ACGT'.split('').sort(()=>.5-((i*7+(t/400|0))%3)/2).join('')+' '+(f.env?'(school)':'(base)'),228,76+i*9,'#4f4',7);
+R(240,170,160,8,'#2a2a32');R(268,160,34,8,'#d9b36a');R(272,163,10,2,'#a22');R(320,162,50,8,'#444'),R(240,178,6,12,'#2a2a32');R(394,178,6,12,'#2a2a32')},
+t=>{G(0,190,'#e8eef0','#c8d6da');for(let i=0;i<W;i+=24)R(i,0,1,190,'#b4c4c8');for(let j=0;j<190;j+=24)R(0,j,W,1,'#b4c4c8');R(0,190,W,80,'#9aa8aa');for(let j=190;j<H;j+=16)R(0,j,W,1,'#85938f');
+R(100,50,34,6,'#777');R(108,56,18,126,'#bcd6ea');R(110,58,14,122,'#dcefff');R(110,92+(t/100%30),14,20,'#e8a030');R(110,130,14,14,'#3a7be8');R(104,176,26,10,'#555');for(let k=0;k<6;k++)R(100+k*8,186,5,10,'#cde');
+R(290,130,90,50,'#4b5a66');R(298,138,40,16,'#021');T(f.assay?'92.0°C':'--.-°C',301,150,'#4f4',9);for(let k=0;k<5;k++)R(300+k*14,160+Math.sin(t/200+k)*3,6,6,'#8de8d6');
+R(400,90,50,100,'#7a5a3a');R(404,96,42,28,'#caa');R(410,130,30,12,'#e8e0c0');T('-20°C',409,114,'#245',7);R(441,128,3,28,'#ddd');
+T(L('← Corridor','← Corridoio'),4,160,'#245',8)}];
+const NPC=[()=>[[250,238,PS]],()=>[],()=>[[300,238,PG]],()=>[[150,238,PSal]],()=>f.nusa?[[320,238,PS]]:[[200,238,PB]]];
+/* state */
+const VB={l:()=>L('👁 Look at','👁 Esamina'),p:()=>L('✋ Pick up','✋ Prendi'),u:()=>L('⚙ Use','⚙ Usa'),t:()=>L('💬 Talk to','💬 Parla con')};
+const VN={w:()=>L('Go to','Vai a'),o:()=>L('Open','Apri'),p:()=>L('Pick up','Prendi'),t:()=>L('Talk to','Parla con'),u:()=>L('Use','Usa'),l:()=>L('Look at','Esamina')};
+const DEF={l:()=>L('Nothing special.','Niente di speciale.'),p:()=>L('I can’t pick that up. Shame.','Non posso prenderlo. Peccato.'),u:()=>L('I don’t know how to use that.','Non so come usarlo.'),t:()=>L('No answer. Rude.','Nessuna risposta. Maleducato.'),o:()=>L('It doesn’t open.','Non si apre.'),s:()=>L('It won’t budge.','Non si muove.'),y:()=>L('Nothing to pull.','Niente da tirare.'),g:()=>L('They don’t want it.','Non lo vuole.')};
+let fd=0,mx=-9,my=-9,verb='',sel=null,hov=null,room=0,inv=[],f={},seen={},pend=null,q=[],qt=0,cur=null,hintOn=0,ended=0;
+const M={x:60,y:235,tx:60,ty:235,mv:0};
+const IT={
+lib:()=>L(['Fosmid library','mDNA ligated into pCC1FOS: inserts of about 40 kb, ready to screen with pNP-GlcNAc.'],['Libreria fosmidica','mDNA ligato in pCC1FOS: inserti di circa 40 kb, pronti per lo screening con pNP-GlcNAc.']),
+probe:()=>L(['T/pH probe','Field thermometer and pH meter. It only measures.'],['Sonda T/pH','Termometro e pH-metro da campo. Misura e basta.']),
+jar:()=>L(['Sterile jar','A sterile jar to collect the sample without contaminating it.'],['Barattolo sterile','Un barattolo sterile per raccogliere il campione senza contaminarlo.']),
+mud:()=>L(['Pool2 mud','Mud from Pool2, in a sterile jar with its metadata label.'],['Fango di Pool2','Fango da Pool2, in un barattolo sterile con l’etichetta dei metadati.']),
+kit:()=>L(['mDNA extraction kit','Extracts metagenomic DNA without culturing anything.'],['Kit estrazione mDNA','Estrae DNA metagenomico senza coltivare nulla.']),
+vec:()=>L(['pCC1FOS vector','Single-copy fosmid vector, inserts of about 40 kb.'],['Vettore pCC1FOS','Vettore fosmidico a singola copia, inserti di circa 40 kb.']),
+mdna:()=>L(['Metagenomic DNA','Everybody’s DNA, cultivable or not.'],['DNA metagenomico','Il DNA di tutti, coltivabili e non.']),
+reads:()=>L(['S1 FASTQ reads','Illumina reads from the positive pNP-GlcNAc clones. They also contain vector.'],['Read FASTQ S1','Read Illumina dai cloni positivi al pNP-GlcNAc. Contengono anche il vettore.']),
+gene:()=>L(['GH179 gene','Candidate ORF predicted with Prodigal and annotated with run_dbcan.'],['Gene GH179','ORF candidata predetta con Prodigal e annotata con run_dbcan.']),
+cells:()=>L(['Rosetta2+NusA culture','Soluble recombinant protein with a His-tag.'],['Coltura Rosetta2+NusA','Proteina ricombinante solubile con His-tag.']),
+pure:()=>L(['Purified GH179','Pure. Probably purer than my thoughts. But it still wears the NusA tag.'],['GH179 purificata','Pura. Probabilmente più pura dei miei pensieri. Ma porta ancora il tag NusA.']),
+cut:()=>L(['Tag-free GH179','GH179 with the NusA tag cleaved off by the protease: ready for the assay.'],['GH179 senza tag','GH179 con il tag NusA tagliato dalla proteasi: pronta per il saggio.']),
+coffee:()=>L(['Double espresso','Q40: as clean as a high-quality base.'],['Doppio espresso','Q40: pulito come una base ad alta qualità.']),
+cam:()=>L(['Dromedary sample','Better not to look at it.'],['Campione di dromedario','Meglio non guardarlo.'])};
+const has=i=>inv.includes(i),add=i=>{if(!has(i))inv.push(i);sfx(880,.12);inve()},del=i=>{inv=inv.filter(v=>v!=i);inve()};
+const M_=t=>say('Marty',t);
+function say(w,t,cb){q.push([w,t,cb]);if(!qt)nx()}
+function nx(){cur=q.shift();if(!cur){qt=0;hintOn=0;$('bub').innerHTML='';return}$('bub').innerHTML='<b style="color:'+(({Marty:'#f2b134',Strazzulli:'#9be564',Gina:'#ff8ab8',Sal:'#7cf','NusA-Chan':'#f6a0c8',Beppe:'#ffb347'})[cur[0]]||'#5bc0be')+'">'+cur[0]+'</b>'+cur[1];qt=setTimeout(()=>{cur[2]&&cur[2]();nx()},1500+cur[1].length*42)}
+function skip(){if(!qt)return 0;clearTimeout(qt);cur[2]&&cur[2]();nx();return 1}
+function ask(qs,chk,ok,bad){$('oq').textContent=qs;$('ov').style.display='flex';let i=$('oi');i.value='';i.focus();ask.h=v=>{$('ov').style.display='none';if(v===null)return;chk(v.trim().toLowerCase())?ok():bad&&bad()}}
+$('ob').onclick=()=>ask.h($('oi').value);$('oc').onclick=()=>ask.h(null);$('oi').onkeydown=e=>{if(e.key=='Enter')ask.h($('oi').value)};
+const st=()=>!f.env?0:!f.meta?1:!f.mdna?2:!f.reads?3:!f.gene?4:!f.cells?5:!f.pure?6:!f.cut?7:8;
+const HT=[
+()=>L(`Look at the prompt, Marty: if it says (base) you’re in the wrong room. The laptop is in the corridor. And the vending machine speaks Phred+33: think ASCII: Q40 + 33 gives the code. The course conda environment is called school.`,`Guarda il prompt, Marty: se dice (base) sei nella stanza sbagliata. Il portatile è in corridoio. E il distributore parla Phred+33: pensa all’ASCII: Q40 + 33 ti dà il codice. L’ambiente conda del corso si chiama school.`),
+()=>L(`Sampling is step zero: at Pisciarelli measure T and pH of Pool2 with the probe, then collect the sample in the sterile jar and write the temperature on its label: remember it. Without it you won’t know which conditions to assay the enzyme in.`,`Il campionamento è il passo zero: a Pisciarelli misura T e pH di Pool2 con la sonda, poi raccogli il campione nel barattolo sterile e scrivi la temperatura sull’etichetta: ricordala. Senza non saprai in che condizioni saggiare l’enzima.`),
+()=>L(`Less than 1% of environmental microbes grow on a plate. Extract the metagenomic DNA straight from the mud with the kit Gina keeps in the lab.`,`Meno dell’1% dei microbi ambientali cresce su piastra. Estrai il DNA metagenomico direttamente dal fango con il kit che Gina tiene in laboratorio.`),
+()=>L(`You need the pCC1FOS vector from the fridge and the mDNA. The fosmid is single-copy: before screening with pNP-GlcNAc you need a sugar that induces high copy number.`,`Ti servono il vettore pCC1FOS dal frigo e l’mDNA. Il fosmide è a singola copia: prima dello screening con pNP-GlcNAc ti serve uno zucchero che induca l’alto numero di copie.`),
+()=>L(`Bioinformatics: remove the vector reads with Bowtie2, assemble with an odd k-mer, predict ORFs with Prodigal (-p meta), then run_dbcan (its HMMER module uses profile HMMs) and keep only the CAZymes on which all 3 tools agree. And activate the environment.`,`Bioinformatica: rimuovi le read del vettore con Bowtie2, assembla con un k-mer dispari, predici le ORF con Prodigal (-p meta), poi lancia run_dbcan (il modulo HMMER usa profili HMM) e tieni solo i CAZyme su cui concordano tutti e 3 i tool. E attiva l’ambiente.`),
+()=>L(`Archaeal gene in E. coli: BL21(DE3) won’t cut it. Rosetta2 for the rare codons, NusA for solubility. The bench is Gina’s.`,`Gene di archea in E. coli: BL21(DE3) non basta. Rosetta2 per i codoni rari, NusA per la solubilità. Il bancone è quello di Gina.`),
+()=>L(`Capture the His-tagged protein: affinity chromatography on Ni2+-NTA. Beppe has the column, and a grudge.`,`Cattura la proteina con His-tag: cromatografia di affinità su Ni2+-NTA. Beppe ha la colonna, e un rancore.`),
+()=>L(`Purified isn’t ready: the NusA tag (495 aa) comes from E. coli and won’t survive 92 °C. Cut it off with a protease: there’s a -20 °C freezer in Biochemistry.`,`Purificata non vuol dire pronta: il tag NusA (495 aa) viene da E. coli e non sopravvive a 92 °C. Taglialo con una proteasi: in Biochimica c’è un freezer a -20 °C.`),
+()=>L(`The assay is run at the temperature of the source environment. Pool2 sat at 92 °C. So?`,`Il saggio si fa alla temperatura dell’ambiente di origine. Pool2 stava a 92 °C. Quindi?`)];
+function hint(){if(ended)return;hintOn=1;say('Strazzulli',HT[st()]())}
+$('hint').onclick=hint;
+/* chiptune audio: one composition per room */
+let ac,ms,dly,bus,mm=1,step=0,nt=0,rm=0,K={};
+const fq=(r,s)=>r*2**(s/12);
+function note(fr,t,d,ty,v,o){if(!ac||!bus)return;o=o||{};let s=ac.createOscillator(),g=ac.createGain(),a=o.a||.005;s.type=ty;s.frequency.setValueAtTime(fr*(o.f0||1),t);if(o.f0)s.frequency.exponentialRampToValueAtTime(fr,t+(o.sl||.05));if(o.dt)s.detune.value=o.dt;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+a);g.gain.exponentialRampToValueAtTime(.0001,t+d);s.connect(g);let out=g;if(o.lp){out=ac.createBiquadFilter();out.frequency.value=o.lp;g.connect(out)}out.connect(bus);if(o.e)out.connect(dly);s.start(t);s.stop(t+d+.05)}
+function nz(t,d,v,hp,ty){let n=ac.sampleRate*d|0,bf=ac.createBuffer(1,n,ac.sampleRate),q=bf.getChannelData(0);for(let i=0;i<n;i++)q[i]=(Math.random()*2-1)*(1-i/n);let s=ac.createBufferSource(),g=ac.createGain(),f=ac.createBiquadFilter();s.buffer=bf;f.type=ty||'highpass';f.frequency.value=hp;g.gain.value=v;s.connect(f);f.connect(g);g.connect(bus);s.start(t)}
+const N=(s,d,ty,v,o)=>{let T=TK[rm];note(fq(T.r,s),K.t,d*T.sd,ty,v,o)},KK=v=>note(50,K.t,.2,'sine',v,{f0:3.2,sl:.09}),SN=v=>{nz(K.t,.13,v,1800);note(190,K.t,.09,'triangle',v*.7)},HH=(v,d)=>nz(K.t,d||.04,v,7000),TM=(f,v)=>note(f,K.t,.4,'sine',v,{f0:1.8,sl:.15});
+const TK=[
+{/* corridor: circus oom-pah march */sd:60/152/4,bar:16,r:261.63,ro:[0,5,0,7,0,5,7,0],mel:'16:2 14:2 12:2 14:2 16:2 19:2 16:4 17:2 16:2 17:2 21:2 17:2 16:2 12:4 16:2 14:2 12:2 14:2 16:2 19:2 21:4 19:2 17:2 14:2 17:2 19:4 r:4 12:2 16:2 19:2 16:2 12:2 16:2 19:4 17:2 21:2 24:2 21:2 17:2 21:2 24:4 23:2 21:2 19:2 17:2 14:2 17:2 19:4 16:2 19:2 24:2 19:2 16:4 12:4',
+f(){let{s,b,ro,m}=K,c=[0,4,7];m&&N(m.n,m.d*.9,'square',.045,{lp:3200,e:1});m&&N(m.n+12,m.d*.9,'square',.012,{lp:3200});if(s==0)N(ro-12,2.2,'triangle',.2);if(s==8)N(ro-5,2.2,'triangle',.17);if(s==4||s==12)c.forEach(k=>N(ro+k,1.2,'square',.02,{lp:2000}));if(s==0||s==8)KK(.18);if(s==4||s==12)SN(.08);if(s%2)HH(.02,.03)}},
+{/* Pisciarelli: sulfur pools, phrygian dominant drone */sd:60/72/4,bar:16,r:146.83,ro:[0,0,0,0,1,1,0,0],mel:'12:6 13:2 16:4 r:4 17:4 16:2 13:2 12:8 19:6 20:2 19:4 r:4 16:4 13:4 12:4 r:4 12:4 16:4 19:4 20:4 22:6 20:2 19:4 16:4 17:4 16:2 13:2 16:4 13:2 12:2 12:12 r:4',
+f(){let{s,b,ro,m}=K,h=(step*7919+b*31)%100;if(s==0&&b%2==0){N(ro-24,30,'sawtooth',.06,{lp:260});N(ro-24,30,'sawtooth',.05,{lp:260,dt:9});[-12,-5,0].forEach(k=>N(ro+k,30,'sawtooth',.018,{lp:600,a:1.2}));TM(55,.22)}if(s==8&&b%2)TM(48,.12);m&&N(m.n,m.d*1.1,'triangle',.07,{lp:1900,e:1,a:.03});if(h<14)N(18+h%9,.5,'sine',.05,{f0:2.2,sl:.06});if(s%4==2&&h>70)N(36+h%7,1,'sine',.012,{e:1})}},
+{/* molecular biology: clean, glassy arpeggios */sd:60/124/4,bar:16,r:261.63,ro:[0,7,9,5,0,7,5,7],mel:'12:4 16:2 19:2 24:4 19:2 16:2 14:4 19:2 23:2 26:4 23:2 19:2 12:4 16:2 21:2 24:4 21:2 16:2 12:4 17:2 21:2 24:4 21:2 17:2 16:2 19:2 24:4 28:4 24:2 19:2 19:2 23:2 26:4 31:4 26:2 23:2 17:2 21:2 24:4 29:4 24:2 21:2 19:4 23:4 26:4 r:4',
+f(){let{s,b,ro,m}=K,t=ro==9?3:4,ar=[0,t,7,12,t+12,12,7,t][s%8];N(ro+ar,1.6,'triangle',.06,{e:1});N(ro+ar+12,.8,'sine',.03);m&&N(m.n,m.d,'square',.035,{lp:3200,e:1});if(s%4==0){N(ro-12,2,'triangle',.16);KK(.16)}if(s==10)N(ro-5,2,'triangle',.1);if(s==4||s==12)nz(K.t,.1,.05,1500);if(s%2)HH(.03)}},
+{/* bioinformatics core: dark synthwave pipeline */sd:60/132/4,bar:16,r:174.61,ro:[0,-4,-2,-5,0,-4,-2,-5],mel:'19:3 r:1 15:2 17:2 19:4 20:2 19:2 20:3 r:1 17:2 15:2 20:4 22:2 20:2 22:3 r:1 19:2 17:2 22:4 24:2 22:2 19:4 r:2 23:2 19:4 16:4 24:3 r:1 22:2 20:2 19:4 20:2 22:2 24:3 r:1 20:2 17:2 24:4 25:2 24:2 22:3 r:1 19:2 17:2 22:4 19:2 17:2 23:4 r:2 19:2 23:4 r:4',
+f(){let{s,b,ro,m}=K,th=b%4==3?4:3;if([0,2,3,6,8,10,11,14].includes(s))N(ro-12+(s==6||s==14?12:0),1.5,'sawtooth',.1,{lp:420+(b%2)*350});N(ro+[0,th,7,12][s%4]+12,1,'sawtooth',.018,{lp:2400,e:1});m&&N(m.n,m.d*.9,'square',.04,{lp:3800,e:1});if(s%4==0)KK(.28);if(s==4||s==12)SN(.1);if(s%2==0)HH(.035);if(s%4==2)HH(.05,.09)}},
+{/* biochemistry: Beppe's 6/8 dragon march */sd:60/72/3,bar:12,r:164.81,ro:[0,0,-4,-5,0,5,-5,0],ty:[0,0,1,2,0,0,2,0],mel:'12:3 15:3 19:3 15:3 20:3 19:2 15:1 12:6 19:3 24:3 22:3 20:3 23:6 26:3 23:3 24:3 19:3 15:3 19:3 24:3 20:3 17:3 20:3 23:3 26:3 29:3 26:3 24:9 r:3',
+f(){let{s,b,ro,m}=K,c=[[0,3,7],[0,4,7],[0,4,7,10]][this.ty[b]];m&&N(m.n,m.d*.95,'sawtooth',.035,{lp:2300,e:1,a:.02});if(s==0){N(ro-12,4,'triangle',.18);TM(70,.25)}if(s==6){N(ro-5,4,'triangle',.13);TM(88,.16)}if(s==3||s==9){c.forEach(k=>N(ro+k,1.2,'sawtooth',.016,{lp:1300}));nz(K.t,.07,.035,2200)}}},
+{/* finale: NusA-Chan fanfare */sd:60/140/4,bar:16,r:196,ro:[0,7,4,5,0,7,5,7],mel:'12:2 16:2 19:4 16:2 19:2 24:4 19:2 23:2 26:4 23:2 26:2 31:4 16:2 19:2 23:4 19:2 23:2 28:4 17:2 21:2 24:4 21:2 24:2 29:4 24:4 23:2 24:2 26:4 24:2 23:2 26:4 23:2 26:2 28:4 26:2 23:2 24:4 21:2 24:2 29:4 28:2 24:2 26:4 23:4 19:4 r:4',
+f(){let{s,b,ro,m}=K,th=b==2?3:4;m&&N(m.n,m.d*.9,'square',.05,{lp:3500,e:1});m&&N(m.n+12,m.d*.9,'square',.012,{lp:3500});if(s%2==0)N(ro-12+(s%4==2?12:0),1.5,'triangle',.15);if(s%2)N(ro+[0,th,7][(s>>1)%3]+24,.8,'sine',.04,{e:1});if(s%4==0)KK(.25);if(s==4||s==12)SN(.1);HH(.03)}}];
+const pm=(s,n)=>{let a=Array(n).fill(null),i=0;s.trim().split(/\s+/).forEach(k=>{let[v,d]=k.split(':');d=+d;if(v!='r')a[i]={n:+v,d};i+=d});return a};
+TK.forEach(t=>t.M=pm(t.mel,t.bar*8));
+function ain(){dly=ac.createGain();let d=ac.createDelay(1),fb=ac.createGain(),o=ac.createGain();d.delayTime.value=.32;fb.gain.value=.34;o.gain.value=.35;dly.connect(d);d.connect(fb);fb.connect(d);d.connect(o);o.connect(ms)}
+function sfx(fr,d){if(!ac)return;let o=bus;bus=ms;note(fr,ac.currentTime,d||.15,'square',.06);note(fr*1.5,ac.currentTime+.08,d||.15,'square',.05);bus=o}
+function sched(){if(!ac)return;if(!dly)ain();if(!bus)mus(rm);let T=TK[rm],L=T.bar*8;while(nt<ac.currentTime+.25){let i=step%L;K={t:nt,s:i%T.bar,b:i/T.bar|0,m:T.M[i]};K.ro=T.ro[K.b];T.f();nt+=T.sd;step++}}
+function mus(n){rm=n;step=0;if(!ac)return;let o=bus,t=ac.currentTime;if(o){o.gain.cancelScheduledValues(t);o.gain.setValueAtTime(o.gain.value,t);o.gain.linearRampToValueAtTime(0,t+.4);setTimeout(()=>o.disconnect(),1200)}bus=ac.createGain();bus.gain.setValueAtTime(0,t);bus.gain.linearRampToValueAtTime(1,t+.5);bus.connect(ms);nt=t+.05}
+const updMu=()=>$('mu').textContent=L('Music: ','Musica: ')+(mm?L('on','on'):L('off','off'));
+$('mu').onclick=()=>{mm=!mm;if(ms)ms.gain.value=mm?.5:0;updMu()};
+function startGame(lg){
+  lang=lg;document.documentElement.lang=lg;
+  $('ob').textContent=L('Submit','Invia');
+  $('oc').textContent=L('Cancel','Annulla');
+  $('enh').textContent=L('THE END','FINE');
+  $('ent').textContent=L('Marty hands in his thesis at 4:59 PM. From the course: GH179 founds a new CAZy family, and extremophilic enzymes already work in bioethanol from lignocellulosic biomass, detergents and the food industry.','Marty consegna la tesi alle 16:59. Dal corso: GH179 fonda una nuova famiglia CAZy, e gli enzimi estremofili lavorano già nel bioetanolo da biomasse lignocellulosiche, nei detersivi e nell’industria alimentare.');
+  $('enb').textContent=L('Play again','Gioca ancora');$('enc').textContent=L('Credits','Titoli di coda');
+  $('hint').textContent=L('Ask Strazzulli','Chiedi a Strazzulli');
+  updMu();buildVB();upd();inve();
+  $('st').style.display='none';
+  ac=new(window.AudioContext||window.webkitAudioContext)();ms=ac.createGain();ms.gain.value=.5;ms.connect(ac.destination);nt=ac.currentTime+.1;setInterval(sched,60);
+  const now=new Date();
+  const dateStr=now.toLocaleDateString(lg=='it'?'it-IT':'en-US',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+  const capDate=dateStr.charAt(0).toUpperCase()+dateStr.slice(1);
+  const nerdMsg=isThu?L(` Today is Thursday — NERD t-shirt day!`,` Oggi è giovedì: è il giorno della maglietta NERD!`):'';
+  say('Marty',L(`${capDate}, 9:00 AM.${nerdMsg} Thesis due at 5:00 PM. I need two characterized extremophilic enzymes. And a coffee.`,`${capDate}, ore 9:00.${nerdMsg} Consegna della tesi alle 17:00. Mi servono due enzimi estremofili caratterizzati. E un caffè.`));
+  hintOn=1;
+  say('Strazzulli',L(`Welcome to your thesis, Marty. Start with the laptop and the vending machine, then go sampling. If you’re stuck, ask me.`,`Benvenuto alla tua tesi, Marty. Inizia dal portatile e dal distributore, poi vai a campionare. Se ti blocchi, chiedi pure a me.`));
+}
+function credits(){
+  const E=(a,b)=>L(a,b);
+  const D=[
+['h2',E('Credits','Titoli di coda')],
+['h3',E('Written and conceived by','Scritto ed ideato da')],
+['p','Andrea Strazzulli'],
+['p',E('Department of Biology – University of Naples “Federico II”','Dipartimento di Biologia – Università degli Studi di Napoli “Federico II”')],
+['h3',E('Made with the support of','Realizzato con il supporto di')],
+['p','Claude.ai'],
+['h3',E('Acknowledgements','Ringraziamenti')],
+['p',E('Rosa and Sofia, for the moral support','Rosa e Sofia per il supporto morale')],
+['p',E('The “Extreme Enzymes” Team','Il Team “Extreme Enzymes”')],
+['p sm','Marco, Roberta, Marika, Esther, Joan, Salvatore'],
+['p',E('My students of Biology of Extreme Environment, from the course “Discovery and application of extremophilic enzymes”','I miei studenti di Biology of Extreme Environment del corso “Discovery and application of extremophilic enzymes”')],
+['p',E('The “Giovedì Nerd” (Nerd Thursday)','Il “Giovedì Nerd”')],
+['h3',E('With gratitude to the masters of the graphic adventure','Con gratitudine ai maestri delle avventure grafiche')],
+['p','Ron Gilbert · Gary Winnick · David Fox'],
+['p','Matthew Kane · David Spangler · Noah Falstein'],
+['p','Brian Moriarty · Tim Schafer · Dave Grossman'],
+['p','Hal Barwood · Sean Clark · Michael Stemmle'],
+['p','Steve Purcell · Collette Michaud'],
+['p','Jonathan Ackley · Larry Ahern'],
+['h3',E('And, of course','E, naturalmente')],
+['p',E('The three-headed monkey','La scimmia a tre teste')]];
+  const cr=$('cr'),t=$('crt');
+  t.innerHTML=D.map(([k,v])=>{const[g,cl]=k.split(' ');return'<'+g+(cl?' class="'+cl+'"':'')+'>'+v+'</'+g+'>'}).join('')+'<button id="crb">'+L('Play again','Gioca ancora')+'</button>';
+  $('crb').onclick=e=>{e.stopPropagation();location.reload()};
+  $('en').style.display='none';cr.style.display='block';
+  const ch=cr.clientHeight,eh=t.offsetHeight,endY=eh<ch?(ch-eh)/2:ch-eh-10;
+  const a=t.animate([{transform:'translateY('+ch+'px)'},{transform:'translateY('+endY+'px)'}],{duration:(ch-endY)*30,easing:'linear',fill:'forwards'});
+  cr.onclick=()=>a.finish();
+}
+$('enc').onclick=credits;
+$('len').onclick=()=>startGame('en');
+$('lit').onclick=()=>startGame('it');
+/* rooms */
+const EX={n:()=>L('Corridor','Corridoio'),x:0,y:150,w:30,h:120,wx:24,wy:235,a:{w:()=>go(0,40+(room-1)*60),l:()=>L('Back to the corridor.','Torna in corridoio.')}};
+function go(n,sx){room=n;fd=1;M.x=M.tx=sx;M.y=M.ty=235;pend=null;mus(n);if(!seen[n]){seen[n]=1;say('Marty',[
+L('The corridor. Smells of burnt coffee and theses on the brink of failure.','Il corridoio. Odore di caffè bruciato e tesi sull’orlo del fallimento.'),
+L('Pisciarelli: boiling mud, sulfur, smell of rotten eggs. Monday-morning coffee.','Pisciarelli: fango bollente, zolfo, odore di uova marce. Come il caffè del lunedì mattina.'),
+L('Molecular biology. Gina looks at me the way you look at a contaminant.','Biologia molecolare. Gina mi guarda come si guarda un contaminante.'),
+L('The Bioinformatics Core. Darkness, cold pizza and bash flags.','Il Core di Bioinformatica. Buio, pizza fredda e flag di bash.'),
+L('Biochemistry. Beppe guards the resin like a dragon guards its gold.','Biochimica. Beppe sorveglia la resina come un drago il suo oro.')][n])}}
+const cf=()=>say('Strazzulli',L(`Coffee helps, but it won’t change the pH. Back to work.`,`Il caffè aiuta, ma non cambia il pH. Torna al lavoro.`));
+const HS=[[...[0,1,2,3].map(i=>({n:()=>[
+L('Door: Pisciarelli field site','Porta: Sito di Pisciarelli'),
+L('Door: Molecular Biology','Porta: Biologia Molecolare'),
+L('Door: Bioinformatics Core','Porta: Core di Bioinformatica'),
+L('Door: Biochemistry Lab','Porta: Laboratorio di Biochimica')][i],x:10+i*60,y:92,w:40,h:98,wx:30+i*60,wy:200,a:{w:()=>go(i+1,40),l:()=>L('A door. Behind it: science and, probably, trouble.','Una porta. Dietro: scienza e, probabilmente, guai.')}})),
+{n:()=>'Prof. Strazzulli',x:232,y:190,w:36,h:50,wx:215,wy:245,a:{l:()=>L(`Bald, bearded, rectangular glasses, a brown-and-green plaid flannel shirt, jeans and brown boots. A mentor.`,`Calvo, con la barba, occhiali rettangolari, camicia di flanella a quadri marrone e verde, jeans e scarponcini marroni. Un mentore.`),t:hint,'g:coffee':cf,'u:coffee':cf}},
+{n:()=>L('Poster','Locandina'),x:228,y:70,w:34,h:46,wx:245,wy:200,a:{l:()=>L(`Industrial enzymes: SPEZYME®, Resinase, Palatase. Yes, they really exist.`,`Enzimi industriali: SPEZYME®, Resinase, Palatase. Sì, esistono davvero.`)}},
+{n:()=>L('Vending machine','Distributore automatico'),x:395,y:98,w:58,h:92,wx:385,wy:235,a:{l:()=>L(`The display: “Insert a coin or type the ASCII character (Phred+33) for a Q-score of 40”.`,`Il display: “Inserisci una moneta o digita il carattere ASCII (Phred+33) per un Q-score di 40”.`),u:()=>has('coffee')?M_(L('I already have one. Let’s not overdo it.','Ne ho già uno. Non esageriamo.')):ask(L(`Type the ASCII character for Q40 (Phred+33) to get a double espresso.`,`Digita il carattere ASCII per Q40 (Phred+33) per ottenere un doppio espresso.`),v=>v=='i',()=>{add('coffee');M_(L(`Q40: one error every 10,000 bases. Like my coffee: clean.`,`Q40: un errore ogni 10.000 basi. Come il mio caffè: pulito.`))},()=>say(L('Vending machine','Distributore'),L(`Pure noise: lukewarm water.`,`Solo rumore: acqua tiepida.`)))}} ,
+{n:()=>L('Laptop','Portatile'),x:300,y:150,w:42,h:24,wx:320,wy:225,a:{l:()=>M_(f.env?L('(school) is active. Now we’re talking.','(school) è attivo. Ora si ragiona.'):L('The prompt says (base). Bad sign.','Il prompt dice (base). Brutto segno.')),u:()=>f.env?M_(L('The school environment is already active.','L’ambiente school è già attivo.')):ask(L(`(base) marty@laptop:~$ Type the command to activate the course conda environment.`,`(base) marty@laptop:~$ Digita il comando per attivare l’ambiente conda del corso.`),v=>v=='conda activate school',()=>{f.env=1;sfx(660);M_(L(`(school) active. SPAdes, Bowtie2, Prodigal and QUAST now actually exist.`,`(school) attivo. Ora SPAdes, Bowtie2, Prodigal e QUAST esistono davvero.`))},()=>say(L('Laptop','Portatile'),L(`command not found. Even the laptop is judging you.`,`command not found. Persino il portatile ti sta giudicando.`)))}}],
+[EX,{n:()=>L('T/pH probe','Sonda T/pH'),x:156,y:194,w:24,h:22,wx:170,wy:232,vis:()=>!f.probe,a:{l:()=>L('Field thermometer and pH meter.','Termometro e pH-metro da campo.'),p:()=>{f.probe=1;add('probe');M_(L('Never leave without metadata.','Mai partire senza metadati.'))}}},
+{n:()=>L('Sterile jar','Barattolo sterile'),x:187,y:194,w:17,h:20,wx:185,wy:235,vis:()=>!f.jar&&!f.meta,a:{l:()=>L('A sterile jar, for collecting samples.','Un barattolo sterile, per raccogliere campioni.'),p:()=>{f.jar=1;add('jar');M_(L('Sterile jar: check.','Barattolo sterile: preso.'))}}},
+{n:()=>'Pool2',x:230,y:200,w:140,h:48,wx:250,wy:258,a:{l:()=>L('Pool2: acidic, boiling, as inviting as a Monday.','Pool2: acida, bollente, invitante come un lunedì.'),p:()=>M_(L('I need a sterile jar to collect a sample.','Mi serve un barattolo sterile per raccogliere un campione.')),'u:probe':()=>{f.meas=1;M_(L('The probe reads 92 °C and pH 1.5.','La sonda segna 92 °C e pH 1.5.'))},'u:jar':()=>!f.meas?M_(L('I haven’t measured anything yet.','Non ho ancora misurato nulla.')):ask(L(`Sterile jar label, metadata: temperature (°C).`,`Etichetta del barattolo, metadato: temperatura (°C).`),v=>parseFloat(v.replace(',','.'))==92,()=>{f.meta=1;del('jar');add('mud');M_(L(`Sample collected and labeled. Strazzulli approves from afar.`,`Campione raccolto ed etichettato. Strazzulli approva da lontano.`))},()=>M_(L(`That doesn’t match what I measured.`,`Non corrisponde a quello che ho misurato.`)))}} ,
+{n:()=>L('LB plate','Piastra LB'),x:30,y:188,w:62,h:18,wx:60,wy:225,a:{l:()=>L('An LB plate. Optimistic.','Una piastra LB. Ottimistica.'),'u:mud':()=>M_(L(`Three days later: just a mold from my sleeve. Less than 1% of environmental microbes are cultivable: this calls for metagenomics.`,`Tre giorni dopo: solo una muffa della mia manica. Meno dell’1% dei microbi ambientali è coltivabile: ci vuole la metagenomica.`))}},
+{n:()=>L('Dromedary','Dromedario'),x:370,y:150,w:70,h:62,wx:350,wy:240,a:{l:()=>L('A Tunisian dromedary. It looks like it knows what I’m about to do.','Un dromedario tunisino. Sembra sapere cosa sto per fare.'),t:()=>L('It spits at me, haughtily. Deserved.','Mi sputa addosso con aria altera. Meritato.'),p:()=>{if(has('cam'))return M_(L('One sample is plenty. For science and for my dignity.','Un campione basta e avanza. Per la scienza e per la mia dignità.'));add('cam');M_(L('I’m scooping camel poop for science. My parents would be so proud.','Sto raccogliendo cacca di cammello per la scienza. I miei sarebbero così fieri.'))}}}],
+[EX,{n:()=>L('Fridge','Frigo'),x:20,y:90,w:56,h:100,wx:90,wy:230,a:{l:()=>L('The fridge. The pCC1FOS vector is inside.','Il frigo. Dentro c’è il vettore pCC1FOS.'),o:()=>f.vec?M_(L('Already taken.','Già preso.')):(f.vec=1,add('vec'),M_(L('pCC1FOS: 8.1 kb of vector, inserts of about 40 kb.','pCC1FOS: 8.1 kb di vettore, inserti di circa 40 kb.'))),p:()=>M_(L('Open it first, genius.','Aprilo prima, genio.'))}},
+{n:()=>L('mDNA kit','Kit mDNA'),x:128,y:104,w:28,h:20,wx:140,wy:205,vis:()=>!f.kit,a:{l:()=>L('A kit to extract mDNA from mud.','Un kit per estrarre mDNA dal fango.'),p:()=>{f.kit=1;add('kit');M_(L('Extraction kit: check.','Kit di estrazione: preso.'))}}},
+{n:()=>L('Bench','Bancone'),x:110,y:144,w:210,h:46,wx:210,wy:205,a:{l:()=>L('Gina’s bench: flasks, tubes and a pile of backlogged sleep.','Il bancone di Gina: beute, provette e una pila di sonno arretrato.'),'u:mud':()=>has('kit')?(del('mud'),del('kit'),f.mdna=1,add('mdna'),M_(L('mDNA extracted straight from the mud: no cultures, no molds.','mDNA estratto direttamente dal fango: niente colture, niente muffe.'))):M_(L('I need the extraction kit first.','Prima mi serve il kit di estrazione.')),'u:gene':()=>ask(L(`For an archaeal gene: which E. coli strain do you use?`,`Per un gene di archea: quale ceppo di E. coli usi?`),v=>v.includes('rosetta'),()=>ask(L(`For solubility, which fusion tag do you use?`,`Per la solubilità, quale fusion tag usi?`),v=>v.includes('nusa'),()=>{del('gene');f.cells=1;add('cells');M_(L('Rosetta2 + NusA, induced with IPTG: soluble protein. Gina raises an eyebrow.','Rosetta2 + NusA, indotto con IPTG: proteina solubile. Gina alza un sopracciglio.'))},()=>M_(L('That doesn’t work.','Non funziona.'))),()=>M_(L('That strain won’t do.','Questo ceppo non va bene.')))}} ,
+{n:()=>L('pNP-GlcNAc incubator','Incubatore pNP-GlcNAc'),x:350,y:100,w:80,h:90,wx:340,wy:225,a:{l:()=>L('Screening station with pNP-GlcNAc substrate.','Stazione di screening con substrato pNP-GlcNAc.'),'u:mdna':()=>M_(L('Bare mDNA isn’t ready for screening.','L’mDNA nudo non è pronto per lo screening.')),'u:lib':()=>ask(L(`Which sugar do you add to induce high copy number before screening with pNP-GlcNAc?`,`Quale zucchero aggiungi per indurre l’alto numero di copie prima dello screening con pNP-GlcNAc?`),v=>v.includes('arabinos'),()=>{del('lib');f.reads=1;add('reads');M_(L(`Arabinose pushes the fosmid to high copy. Positive pNP-GlcNAc hit: clones S1-S3 sequenced on Illumina MiSeq.`,`L’arabinosio porta il fosmide ad alto numero di copie. Positivo al pNP-GlcNAc: cloni S1-S3 sequenziati su Illumina MiSeq.`))},()=>say('Gina',L(`Wrong sugar. Zero pNP-GlcNAc hits, zero glory.`,`Zucchero sbagliato. Zero positivi al pNP-GlcNAc, zero gloria.`)))}} ,
+{n:()=>'Gina',x:285,y:190,w:34,h:50,wx:260,wy:245,a:{l:()=>L('Gina. Dark circles sponsored by fosmids.','Gina. Occhiaie sponsorizzate dai fosmidi.'),t:()=>say('Gina',pick([
+L(`I screened 13,756 clones with pNP-GlcNAc. One more yellow signal and I’ll hallucinate Smurfs.`,`Ho fatto lo screening di 13.756 cloni con pNP-GlcNAc. Un altro segnale giallo e avrò le allucinazioni.`),
+L(`Don’t breathe on the plates.`,`Non respirare sulle piastre.`),
+L(`Sleep? A social construct.`,`Il sonno? Un costrutto sociale.`)]))}}],
+[EX,{n:()=>'Dr. Segfault Sal',x:132,y:190,w:36,h:50,wx:180,wy:245,a:{l:()=>L('Sal, the bioinformatician. Lives on cold pizza.','Sal, il bioinformatico. Vive di pizza fredda.'),t:()=>say('Sal',pick([
+L(`Don’t talk to me from the (base) environment.`,`Non parlarmi dall’ambiente (base).`),
+L(`-t 7 -m 4. Everything else is noise.`,`-t 7 -m 4. Tutto il resto è rumore.`)]))}},
+{n:()=>'Workstation',x:220,y:60,w:200,h:112,wx:300,wy:215,a:{l:()=>L('The server. Green screen, dim light, anxiety.','Il server. Schermo verde, luce fioca, ansia.'),'u:reads':()=>!f.env?say('Sal',L(`Are you in (base)? Out of my server room.`,`Sei in (base)? Fuori dalla mia sala server.`)):ask(
+  L(`Before assembly, remove the vector reads with --un-conc. Which tool?`,`Prima dell’assemblaggio, rimuovi le read del vettore con --un-conc. Quale tool?`),
+  v=>v.includes('bowtie'),
+  ()=>ask(
+    L(`SPAdes: pick a k-mer for the De Bruijn graph (a number)`,`SPAdes: scegli un k-mer per il grafo di De Bruijn (un numero)`),
+    v=>{let n=+v;return n>=21&&n<=127&&n%2==1},
+    ()=>ask(
+      L(`Contigs assembled! Which tool predicts prokaryotic/metagenomic ORFs?`,`Contig assemblati! Quale tool predice le ORF procariotiche/metagenomiche?`),
+      v=>v.includes('prodigal'),
+      ()=>ask(L(`HMMER, inside run_dbcan, compares every ORF with a profile of each CAZy family. What does HMM stand for?`,`HMMER, dentro run_dbcan, confronta ogni ORF con un profilo di ciascuna famiglia CAZy. Cosa significa HMM? (in inglese o in italiano)`),
+        v=>v.includes('markov'),
+        ()=>ask(
+        L(`run_dbcan: to keep a high-confidence CAZyme, in how many tools (HMMER, HotPEP, DIAMOND) must it be positive?`,`run_dbcan: per tenere un CAZyme ad alta confidenza, in quanti tool (HMMER, HotPEP, DIAMOND) deve risultare positivo?`),
+        v=>v=='3'||v.includes('three')||v.includes('tre'),
+        ()=>{del('reads');f.gene=1;add('gene');M_(L(`Found it: a GH179 candidate predicted by Prodigal, 3 tools out of 3 in run_dbcan. Sal nods by one millimeter.`,`Trovato: un candidato GH179 predetto da Prodigal, 3 tool su 3 in run_dbcan. Sal annuisce di un millimetro.`))},
+        ()=>M_(L('Not quite. Try again.','Non proprio. Riprova.'))
+      ),()=>say('Sal',L(`No. Try again.`,`No. Riprova.`))),
+      ()=>say('Sal',L(`Wrong tool. Try again.`,`Tool sbagliato. Riprova.`))
+    ),
+    ()=>say('Sal',L(`That k-mer won’t do. Try again.`,`Quel k-mer non va bene. Riprova.`))
+  ),
+  ()=>say('Sal',L(`Wrong tool. Try again.`,`Tool sbagliato. Riprova.`))
+)}} ,
+{n:()=>'Pizza',x:268,y:150,w:34,h:12,wx:270,wy:200,a:{l:()=>L('Three-day-old pizza. Sal still considers it under warranty.','Pizza di tre giorni fa. Sal la considera ancora in garanzia.'),p:()=>L('Sal stares at me. I let it go.','Sal mi fissa. Lascio perdere.')}}],
+[EX,{n:()=>'Beppe',x:182,y:190,w:36,h:50,wx:230,wy:245,vis:()=>!f.nusa,a:{l:()=>L('Beppe, the technician. Considers students contamination vectors.','Beppe, il tecnico. Considera gli studenti vettori di contaminazione.'),t:()=>say('Beppe',L(`Touch the Ni2+-NTA resin and I revoke your HPLC access.`,`Tocca la resina Ni2+-NTA e ti revoco l’accesso all’HPLC.`))}},
+{n:()=>L('Chromatography column','Colonna cromatografica'),x:90,y:50,w:56,h:140,wx:160,wy:225,a:{l:()=>L('Ni2+-NTA column. Beppe treats it like the Holy Grail.','Colonna Ni2+-NTA. Beppe la tratta come il Santo Graal.'),'u:cells':()=>ask(L(`Which chromatography captures a protein with a His-tag?`,`Quale cromatografia cattura una proteina con His-tag?`),v=>/\bni\b|nta|affinit|imac|nickel|nichel/.test(v),()=>{del('cells');f.pure=1;add('pure');M_(L('Eluted with imidazole: one clean band. Beppe pretends not to see.','Eluita con imidazolo: una banda pulita. Beppe fa finta di non vedere.'))},()=>say('Beppe',L(`That’s not the one.`,`Non è quella.`)))}} ,
+{n:()=>L('Spectrophotometer','Spettrofotometro'),x:285,y:126,w:100,h:60,wx:330,wy:215,a:{l:()=>L('A spectrophotometer with a thermostated bath.','Uno spettrofotometro con bagno termostatato.'),'u:pure':()=>M_(L(`The NusA tag is a mesophilic E. coli protein: it won’t do for the assay. Not ready yet.`,`Il tag NusA è una proteina mesofila di E. coli: non va bene per il saggio. Non è ancora pronta.`)),'u:cut':()=>ask(L(`At which temperature (°C) do you assay the enzyme?`,`A quale temperatura (°C) saggi l’enzima?`),v=>{let n=+v;return n>=80&&n<=95},()=>{f.assay=1;fin()},()=>M_(L(`Zero activity, zero thesis.`,`Zero attività, zero tesi.`)))}},
+{n:()=>L('Freezer -20 °C','Freezer -20 °C'),x:400,y:90,w:50,h:100,wx:410,wy:228,a:{l:()=>L('A -20 °C freezer. Protease aliquots, labeled in Beppe’s handwriting.','Un freezer a -20 °C. Aliquote di proteasi, etichettate con la grafia di Beppe.'),'u:pure':()=>ask(L(`The NusA tag must come off before the assay. Which protease do you use to cleave it at the linker?`,`Il tag NusA va rimosso prima del saggio. Quale proteasi usi per tagliarlo al linker?`),v=>/tev|thrombin|trombina|enterokinas|enterochinas|3c|prescission/.test(v),()=>{del('pure');f.cut=1;add('cut');M_(L('Cut at the linker: NusA goes one way, GH179 the other. The E. coli tag wouldn’t have survived anyway.','Tagliata al linker: NusA da una parte, GH179 dall’altra. Il tag di E. coli non sarebbe sopravvissuto comunque.'))},()=>say('Beppe',L(`That’s not the right protease.`,`Non è la proteasi giusta.`)))}}]];
+function fin(){ended=1;f.nusa=1;mus(2);
+M_(L('Activity at 92 °C: the curve climbs like my imaginary salary!','Attività a 92 °C: la curva sale come il mio stipendio immaginario!'));
+say('NusA-Chan',L(`Stop! I’m not GH109. I’m GH179: founder of a brand-new CAZy family! You cut off my NusA coat, but I’ll forgive you.`,`Alt! Non sono GH109. Sono GH179: fondatrice di una nuovissima famiglia CAZy! Mi hai tagliato il cappotto NusA, ma ti perdono.`));
+say('Strazzulli',L(`A new family, Marty. Now write the thesis: it’s 4:59.`,`Una nuova famiglia, Marty. Ora scrivi la tesi: sono le 16:59.`));
+say('Marty',L(`Yes, but first... coffee.`,`Sì, ma prima... un caffè.`),()=>{$('en').style.display='flex'})}
+/* interaction */
+x.imageSmoothingEnabled=false;
+const df=h=>h.d||['w','o','p','t','u','l'].find(k=>h.a[k]!==undefined)||'l';
+HS.forEach(r=>r.forEach(h=>{if(typeof h.n=='function'&&h.n()=='Pool2')h.d='l'}));
+const CB={'kit+mud':()=>{del('kit');del('mud');f.mdna=1;add('mdna');M_(L('mDNA extracted straight from the mud: no cultures, no molds.','mDNA estratto direttamente dal fango: niente colture, niente muffe.'))},'mdna+vec':()=>{del('mdna');del('vec');f.lib=1;add('lib');M_(L('Ligation done: a fosmid library with inserts of about 40 kb. Time to screen it with pNP-GlcNAc.','Ligazione fatta: libreria fosmidica con inserti di circa 40 kb. Ora lo screening con pNP-GlcNAc.'))},'cam+coffee':()=>M_(L('Same color, different department. No.','Stesso colore, dipartimento diverso. No.'))};
+const comb=(a,b)=>{let k=[a,b].sort().join('+');CB[k]?CB[k]():M_(pick([
+L('These two have nothing to say to each other.','Questi due non hanno nulla da dirsi.'),
+L('Mixing random things is not a protocol.','Mescolare cose a caso non è un protocollo.'),
+L('No. Strazzulli would sigh.','No. Strazzulli sospirerebbe.')]))};
+function upd(){let h=hov,t='';if(sel)t=L('Use ','Usa ')+IT[sel]()[0]+L(' with ',' con ')+(h?h.n():'…');else if(verb)t=VB[verb]().slice(2)+' '+(h?h.n():'…');else if(h)t=VN[df(h)]()+' '+h.n();$('sl').textContent=t;[...$('vb').children].forEach(b=>b.classList.toggle('on',b.dataset.k==verb))}
+const IC={};
+function ico(id){if(IC[id])return IC[id];let k=document.createElement('canvas');k.width=k.height=32;let g=k.getContext('2d'),r=(a,b,w,h,c)=>{g.fillStyle=c;g.fillRect(a,b,w,h)},o=(a,b,rx,ry,c)=>{g.fillStyle=c;g.beginPath();g.ellipse(a,b,rx,ry,0,0,7);g.fill()},ring=(c,a0,a1)=>{g.strokeStyle=c;g.lineWidth=4;g.beginPath();g.arc(16,17,9,a0,a1);g.stroke()};
+({probe(){r(13,3,6,20,'#9aa4ae');r(14,4,4,3,'#c33');r(11,12,10,12,'#46515c');r(12,13,8,5,'#8f8');r(15,24,2,6,'#ddd')},
+jar(){r(8,6,16,3,'#bbb');r(9,9,14,20,'#cfe6ea');r(11,11,3,14,'rgba(255,255,255,.6)')},
+mud(){r(8,6,16,3,'#bbb');r(9,9,14,20,'#cfe6ea');r(10,16,12,12,'#6b4a2b');r(10,16,12,2,'#8a6238');o(14,21,1.5,1.5,'#d9a06a')},
+kit(){r(5,10,22,17,'#d2552f');r(8,13,16,7,'#f2d8c0');r(8,22,16,2,'#8a2d14');r(11,6,10,4,'#d2552f')},
+vec(){ring('#5bc0be',0,7);r(15,5,3,5,'#f2b134')},
+lib(){ring('#5bc0be',0,7);ring('#e86a92',.2,2.6)},
+mdna(){for(let i=0;i<8;i++){let y=3+i*3.6,q=16+Math.sin(i*.9)*8;r(q-1,y,3,3,'#e86a92');r(31-q,y,3,3,'#5bc0be');if(i%2)r(Math.min(q,31-q)+2,y+1,Math.abs(2*q-31),1,'#8a8a9a')}},
+reads(){r(6,3,20,26,'#e8e0c0');for(let i=0;i<5;i++)r(9,7+i*5,14-(i%2)*5,2,i%2?'#4a8be8':'#2a7a3a')},
+gene(){r(3,11,26,10,'#1c2a38');r(6,13,5,6,'#f2b134');r(13,13,7,6,'#5bc0be');r(22,13,5,6,'#e86a92');r(4,23,24,2,'#8a8a9a')},
+cells(){g.fillStyle='#d0e8f0';g.beginPath();g.moveTo(12,3);g.lineTo(20,3);g.lineTo(20,12);g.lineTo(28,28);g.lineTo(4,28);g.lineTo(12,12);g.fill();g.fillStyle='#e86a92';g.beginPath();g.moveTo(9,20);g.lineTo(23,20);g.lineTo(27,27);g.lineTo(5,27);g.fill();o(13,24,1.5,1.5,'#fff');o(19,23,1.5,1.5,'#fff')},
+pure(){r(10,3,12,3,'#888');r(11,6,10,20,'#d8f0f0');o(16,26,5,3,'#7ae0c8');r(11,14,10,12,'#7ae0c8');r(14,8,4,2,'#f2b134')},
+cut(){r(10,3,12,3,'#888');r(11,6,10,20,'#d8f0f0');o(16,26,5,3,'#c9a0f0');r(11,14,10,12,'#c9a0f0');g.strokeStyle='#f2b134';g.lineWidth=2;g.beginPath();g.moveTo(8,8);g.lineTo(24,20);g.moveTo(24,8);g.lineTo(8,20);g.stroke()},
+coffee(){r(8,13,14,13,'#f4f4f0');r(22,16,5,6,'#f4f4f0');r(10,14,10,3,'#4a2b17');r(5,26,22,2,'#bbb');r(12,5,2,6,'rgba(255,255,255,.6)');r(17,3,2,7,'rgba(255,255,255,.6)')},
+cam(){o(16,21,11,6,'#6b4a2b');o(14,16,7,5,'#7a5530');r(19,10,3,5,'#5a3d20');r(25,9,2,2,'#111')}})[id]();return IC[id]=k}
+function inve(){let I=$('inv');I.innerHTML='';for(let i=0;i<12;i++){let id=inv[i],b=document.createElement('button');b.className='sl'+(id&&sel==id?' on':'');if(id){b.appendChild(ico(id));b.title=IT[id]()[0];b.onclick=()=>pickInv(id);b.onmouseenter=()=>{if(!sel)$('sl').textContent=IT[id]()[0]};b.oncontextmenu=e=>{e.preventDefault();M_(IT[id]()[1])}}else b.disabled=true;I.appendChild(b)}}
+function pickInv(id){if(verb=='l'){verb='';upd();M_(IT[id]()[1]);return}if(sel&&sel!=id){let a=sel;sel=null;inve();upd();comb(a,id);return}sel=sel==id?null:id;verb='';inve();upd()}
+function buildVB(){let V=$('vb');V.innerHTML='';Object.keys(VB).forEach(k=>{let b=document.createElement('button');b.textContent=VB[k]();b.dataset.k=k;b.title=L('Shortcut: ','Scorciatoia: ')+k.toUpperCase();b.onclick=()=>{verb=verb==k?'':k;sel=null;inve();upd()};V.appendChild(b)})}
+buildVB();
+document.addEventListener('keydown',e=>{if(e.target.tagName=='INPUT')return;if(VB[e.key]){verb=verb==e.key?'':e.key;sel=null;inve();upd()}if(e.key=='Escape'){verb='';sel=null;inve();upd()}});
+const hit=(X,Y)=>[...HS[room]].reverse().find(h=>(!h.vis||h.vis())&&X>=h.x&&X<=h.x+h.w&&Y>=h.y&&Y<=h.y+h.h);
+const walk=(a,b,cb)=>{M.tx=Math.max(14,Math.min(W-14,a));M.ty=Math.max(196,Math.min(262,b));pend=cb||null};
+function pos(e){let b=c.getBoundingClientRect();return[(e.clientX-b.left)*W/b.width,(e.clientY-b.top)*H/b.height]}
+c.onmousemove=e=>{[mx,my]=pos(e);hov=hit(mx,my)||null;upd()};
+c.onmouseleave=()=>{mx=-9;hov=null;upd()};
+c.oncontextmenu=e=>{e.preventDefault();if(ended||skip())return;let[X,Y]=pos(e),h=hit(X,Y);sel=null;verb='';inve();upd();h&&act(h,'l')};
+c.onclick=e=>{if(ended||skip())return;let[X,Y]=pos(e),h=hit(X,Y);mx=X;my=Y;hov=h||null;if(!h){if(!verb&&!sel)walk(X,Y);else{verb='';sel=null;inve()}upd();return}act(h)};
+function act(h,fv){let s=sel,v=fv||verb||(s?'u':df(h)),a=h.a[v+(s?':'+s:'')];verb='';sel=null;upd();inve();
+let run=()=>{if(a===undefined)M_(s?pick([L('I don’t think that works.','Non credo funzioni.'),L('Hmm. No.','Mmm. No.'),L('The manual doesn’t cover that.','Il manuale non lo prevede.')]):DEF[v]());else{let r=typeof a=='function'?a():a;if(typeof r=='string')M_(r)}};
+v=='l'&&!s?run():walk(h.wx,h.wy,run)}
+/* decor + lighting */
+const OV=document.createElement('canvas');OV.width=W;OV.height=H;{let o=OV.getContext('2d'),g=o.createRadialGradient(W/2,H/2,H*.35,W/2,H/2,W*.62);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(5,0,15,.55)');o.fillStyle=g;o.fillRect(0,0,W,H);o.fillStyle='rgba(0,0,0,.07)';for(let y=0;y<H;y+=2)o.fillRect(0,y,W,1)}
+function cone(a,b,w,h,col,al){x.globalAlpha=al;x.fillStyle=col;x.beginPath();x.moveTo(a,b);x.lineTo(a+w,b);x.lineTo(a+w*1.9,b+h);x.lineTo(a-w*.9,b+h);x.fill();x.globalAlpha=1}
+function clk(cx,cy){let h=9+8*Math.min(1,st()/7),a=h/12*6.283-1.571,m=(h%1)*6.283-1.571;E(cx,cy,12,12,'#4a321d');E(cx,cy,10,10,'#efe6c8');x.strokeStyle='#222';x.lineWidth=1.3;x.beginPath();x.moveTo(cx,cy);x.lineTo(cx+Math.cos(a)*5,cy+Math.sin(a)*5);x.moveTo(cx,cy);x.lineTo(cx+Math.cos(m)*8,cy+Math.sin(m)*8);x.stroke()}
+function deco(t){let r=room,s=Math.sin;
+if(r==0){cone(50,5,70,185,'#fff6c0',.05);cone(300,5,70,185,'#fff6c0',.05);R(0,184,W,6,'#2c2438');R(0,190,W,2,'rgba(0,0,0,.3)');x.globalAlpha=.07;R(0,192,W,4,'#fff');x.globalAlpha=1;clk(180,40);R(456,172,14,14,'#8a4b2a');for(let k=0;k<5;k++)E(462+(k-2)*5,160+Math.abs(k-2)*3,3,11,'#2f7a46')}
+if(r==1){E(420,40,16,16,'#f4ecc8');E(414,36,3,3,'#d6cca0');x.globalAlpha=.1;E(420,40,34,34,'#f4ecc8');x.globalAlpha=.16+s(t/400)*.05;E(300,226,95,36,'#8de8d6');x.globalAlpha=1;E(25,268,46,11,'#1c1620');E(455,266,52,13,'#1c1620');for(let k=0;k<10;k++){let p=(t/30+k*47)%180;x.globalAlpha=1-p/180;R(250+(k*29)%120+s(t/300+k)*5,215-p,1,1,'#ffb040')}x.globalAlpha=1}
+if(r==2){cone(120,0,60,190,'#e8f4ff',.05);R(120,0,70,4,'#fff');x.globalAlpha=.1+s(t/500)*.03;E(390,150,70,50,'#4a8be8');x.globalAlpha=1;R(0,184,W,6,'#8a96a0');x.globalAlpha=.06;R(0,192,W,4,'#fff');for(let k=0;k<4;k++){let p=(t/40+k*30)%50;x.globalAlpha=.5-p/100;E(130+(k%2)*30,134-p,2,2,'#9ff')}x.globalAlpha=1;clk(250,30)}
+if(r==3){x.globalAlpha=.09+s(t/300)*.02;E(320,185,170,50,'#4f4');x.globalAlpha=1;for(let k=0;k<14;k++){let p=(t/25+k*41)%90;x.globalAlpha=.6*(1-p/90);T(((k*7+(t/200|0))%2)+'',228+k*13,66+p,'#4f4',7)}x.globalAlpha=1;x.strokeStyle='#1d2233';x.lineWidth=2;x.beginPath();x.moveTo(60,190);x.quadraticCurveTo(140,215,230,185);x.stroke();clk(30,30)}
+if(r==4){cone(320,5,70,185,'#fff2d0',.05);x.globalAlpha=.1;E(335,150,70,30,'#ffa040');for(let k=0;k<8;k++){let p=(t/35+k*25)%80;x.globalAlpha=.35*(1-p/80);E(320+k*9+s(t/250+k)*5,150-p,5+p/12,4+p/16,'#fff')}x.globalAlpha=1;clk(220,30)}}
+function fx(t){x.globalAlpha=.09;R(0,0,W,H,['#ffb050','#ff6a30','#90c8ff','#40ff90','#ffa040'][room]);x.globalAlpha=1;x.drawImage(OV,0,0);if(fd>0){x.globalAlpha=fd;R(0,0,W,H,'#000');x.globalAlpha=1;fd-=.06}if(sel&&mx>=0)x.drawImage(ico(sel),mx-12,my-12,24,24)}
+/* loop */
+let last=0;function loop(t){let dt=Math.min(40,t-last)/16.7;last=t;
+let dx=M.tx-M.x,dy=M.ty-M.y,d=Math.hypot(dx,dy);if(d>2){M.x+=dx/d*1.9*dt;M.y+=dy/d*1.9*dt;M.mv=1}else{M.mv=0;if(pend){let p=pend;pend=null;p()}}
+x.clearRect(0,0,W,H);BG[room](t);deco(t);
+let L=NPC[room]().map(n=>[n[1],()=>P(n[0],n[1],n[2],t,0)]);
+if(room==4&&f.nusa)L.push([238,()=>Nusa(200,238,t)]);
+if(hintOn&&room!=0)L.push([239,()=>P(420,239,PS,t,0)]);
+L.push([M.y,()=>P(M.x,M.y,PM,t,M.mv)]);L.sort((a,b)=>a[0]-b[0]).forEach(l=>l[1]());fx(t);
+requestAnimationFrame(loop)}
+upd();inve();requestAnimationFrame(loop);
+</script></body></html>
